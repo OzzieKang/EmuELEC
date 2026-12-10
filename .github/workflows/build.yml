@@ -1,0 +1,51 @@
+name: Build EmuELEC for TY1608 (S905L3B)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-20.04
+    timeout-minutes: 350
+
+    steps:
+      - name: Checkout Langerz82 EmuELEC (v4.3+plus)
+        uses: actions/checkout@v4
+        with:
+          repository: Langerz82/EmuELEC
+          ref: v4.3+plus
+          fetch-depth: 0
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc make git unzip wget xz-utils \
+            libsdl2-dev libsdl2-mixer-dev libfreeimage-dev libfreetype6-dev \
+            libcurl4-openssl-dev rapidjson-dev libasound2-dev libgl1-mesa-dev \
+            build-essential libboost-all-dev cmake fonts-droid-fallback \
+            libvlc-dev libvlccore-dev vlc-bin texinfo premake4 golang \
+            libssl-dev curl patchelf xmlstarlet default-jre xsltproc \
+            tzdata xfonts-utils lzop
+
+      - name: Cache sources directory
+        uses: actions/cache@v4
+        with:
+          path: sources
+          key: emuelec-v4.3-plus-sources-${{ hashFiles('**/sources.list') }}
+          restore-keys: |
+            emuelec-v4.3-plus-sources-
+
+      - name: Build image
+        run: |
+          PROJECT=Amlogic ARCH=aarch64 DISTRO=EmuELEC make image
+
+      - name: Upload image artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emuelec-ty1608-v4.3-plus
+          path: |
+            target/*.img
+            target/*.img.gz
+            target/*.tar
+          if-no-files-found: warn
