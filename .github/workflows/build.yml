@@ -9,10 +9,10 @@ jobs:
     timeout-minutes: 350
 
     steps:
-      - name: Checkout Langerz82 EmuELEC (v4.3+plus)
+      - name: Checkout OzzieKang EmuELEC (v4.3+plus)
         uses: actions/checkout@v4
         with:
-          repository: Langerz82/EmuELEC
+          repository: OzzieKang/EmuELEC
           ref: v4.3+plus
           fetch-depth: 0
 
