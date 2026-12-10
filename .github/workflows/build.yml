@@ -12,8 +12,8 @@ jobs:
       - name: Checkout OzzieKang EmuELEC (v4.3+plus)
         uses: actions/checkout@v4
         with:
-          repository: OzzieKang/EmuELEC
-          ref: v4.3+plus
+          # repository: OzzieKang/EmuELEC
+          # ref: v4.3+plus
           fetch-depth: 0
 
       - name: Install build dependencies
